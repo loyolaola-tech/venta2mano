@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pantallas Mendiguren — Artesanía para lámparas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: #F8F7F4; color: #0D1F3C; -webkit-font-smoothing: antialiased; }
+
+/* ── NAV ── */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #0D1F3C; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.nav-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+.nav-logo-sup { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 0.1em; text-transform: uppercase; }
+.nav-logo-name { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 19px; color: #fff; letter-spacing: 0.01em; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-link { font-size: 12px; font-weight: 400; color: #93C5F0; text-decoration: none; cursor: pointer; letter-spacing: 0.02em; padding: 4px 0; border-bottom: 1.5px solid transparent; transition: color 180ms, border-color 180ms; }
+.nav-link:hover, .nav-link.active { color: #fff; border-bottom-color: #D97706; }
+.nav-cta { background: #D97706; color: #fff; border: none; padding: 8px 16px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; border-radius: 3px; cursor: pointer; letter-spacing: 0.01em; }
+.nav-wa { background: #25D366; color: #fff; border: none; padding: 8px 14px; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; border-radius: 3px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+/* ── HERO ── */
+.hero { min-height: 100vh; background: #0D1F3C; display: flex; flex-direction: column; justify-content: center; padding-top: 64px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 65% 50%, #1E4A82 0%, #0D1F3C 55%, #060D1A 100%); }
+.hero-content { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 60px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #D97706; margin-bottom: 14px; }
+.hero-h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 58px; line-height: 1.05; letter-spacing: -0.02em; color: #fff; margin-bottom: 20px; }
+.hero-h1 em { font-style: italic; color: #93C5F0; }
+.hero-lead { font-weight: 300; font-size: 17px; color: #93C5F0; line-height: 1.7; margin-bottom: 32px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-hero-primary { background: #1A3560; color: #fff; border: none; padding: 12px 26px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; border-radius: 3px; cursor: pointer; }
+.btn-hero-wa { background: #25D366; color: #fff; border: none; padding: 12px 22px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; border-radius: 3px; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+.hero-stats { display: flex; gap: 32px; margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+.hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: #fff; line-height: 1; }
+.hero-stat-label { font-size: 11px; color: #60A5E8; margin-top: 3px; }
+
+/* ── SHADE ILLUSTRATION ── */
+.shade-illustration { display: flex; align-items: center; justify-content: center; }
+
+/* ── CATEGORIES ── */
+.categories-section { background: #fff; padding: 80px 40px; }
+.categories-inner { max-width: 1200px; margin: 0 auto; }
+.section-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #D97706; margin-bottom: 10px; }
+.section-h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 42px; line-height: 1.1; letter-spacing: -0.02em; color: #0D1F3C; margin-bottom: 8px; }
+.section-lead { font-weight: 300; font-size: 16px; color: #5C5751; line-height: 1.65; margin-bottom: 40px; max-width: 540px; }
+.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cat-card { border: 1px solid rgba(13,31,60,0.1); border-radius: 3px; overflow: hidden; cursor: pointer; transition: box-shadow 250ms, transform 250ms; background: #F8F7F4; }
+.cat-card:hover { box-shadow: 0 8px 28px rgba(13,31,60,0.13); transform: translateY(-2px); }
+.cat-img { height: 130px; display: flex; align-items: center; justify-content: center; position: relative; }
+.cat-body { padding: 14px 16px; }
+.cat-title { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500; color: #0D1F3C; margin-bottom: 3px; }
+.cat-sub { font-size: 12px; color: #7E7972; line-height: 1.5; }
+.cat-link { font-size: 12px; color: #2563A8; font-weight: 500; margin-top: 8px; display: block; }
+
+/* ── PRODUCTS ── */
+.products-section { background: #F8F7F4; padding: 80px 40px; }
+.products-inner { max-width: 1200px; margin: 0 auto; }
+.filters { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.filter-btn { padding: 6px 14px; border-radius: 3px; font-size: 12px; font-weight: 400; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 150ms; border: 1.5px solid; }
+.prod-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.prod-card { background: #fff; border-radius: 3px; border: 1px solid rgba(13,31,60,0.08); box-shadow: 0 1px 6px rgba(13,31,60,0.06); cursor: pointer; transition: box-shadow 220ms, transform 220ms; }
+.prod-card:hover { box-shadow: 0 6px 24px rgba(13,31,60,0.13); transform: translateY(-2px); }
+.prod-img { height: 150px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(13,31,60,0.06); }
+.prod-body { padding: 12px 14px; }
+.prod-name { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 500; color: #0D1F3C; margin-bottom: 3px; }
+.prod-mat { font-size: 11px; color: #7E7972; margin-bottom: 6px; }
+.prod-price { font-family: 'DM Mono', monospace; font-size: 14px; color: #1A3560; font-weight: 400; }
+.badge-new { display: inline-block; background: #D97706; color: #fff; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.badge-oferta { display: inline-block; background: #DC2626; color: #fff; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 2px; text-transform: uppercase; margin-bottom: 4px; }
+
+/* ── ACABADOS ── */
+.acabados-section { background: #0D1F3C; padding: 80px 40px; }
+.acabados-inner { max-width: 1200px; margin: 0 auto; }
+.acabados-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px; }
+.acabados-col-title { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #60A5E8; margin-bottom: 16px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.swatch-dot { width: 36px; height: 36px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.12); }
+.swatch-name { font-size: 9px; color: #60A5E8; text-align: center; max-width: 40px; line-height: 1.2; }
+.tejidos-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tejido-chip { padding: 6px 12px; border-radius: 3px; font-size: 12px; font-weight: 400; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.85); }
+
+/* ── CUSTOM CTA ── */
+.custom-section { background: #F8F7F4; padding: 80px 40px; }
+.custom-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.custom-h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; color: #0D1F3C; margin-bottom: 16px; }
+.custom-body { font-size: 15px; color: #5C5751; line-height: 1.7; margin-bottom: 24px; }
+.custom-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary { background: #1A3560; color: #fff; border: none; padding: 11px 24px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; border-radius: 3px; cursor: pointer; }
+.btn-wa { background: #25D366; color: #fff; border: none; padding: 11px 18px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; border-radius: 3px; cursor: pointer; display: flex; align-items: center; gap: 7px; }
+
+/* ── BUDGET MODAL ── */
+.modal-overlay { position: fixed; inset: 0; background: rgba(6,13,26,0.78); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal { background: #fff; border-radius: 4px; width: 100%; max-width: 520px; box-shadow: 0 16px 48px rgba(13,31,60,0.3); }
+.modal-head { background: #0D1F3C; padding: 22px 26px; display: flex; justify-content: space-between; align-items: flex-start; }
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: #fff; }
+.modal-sub { font-size: 12px; color: #60A5E8; margin-top: 3px; }
+.modal-close { background: transparent; border: none; color: rgba(255,255,255,0.45); font-size: 22px; cursor: pointer; line-height: 1; }
+.modal-steps { display: flex; gap: 4px; padding: 0 26px 18px; background: #0D1F3C; }
+.modal-step { flex: 1; height: 3px; border-radius: 2px; }
+.modal-body { padding: 24px 26px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.form-field { margin-bottom: 14px; }
+.form-label { display: block; font-size: 11px; font-weight: 500; color: #201D19; margin-bottom: 5px; }
+.form-input, .form-select, .form-textarea { width: 100%; padding: 9px 11px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #201D19; background: #EFF6FF; border: 1.5px solid #BAE0F9; border-radius: 3px; outline: none; }
+.form-textarea { resize: none; height: 72px; }
+.modal-divider { height: 1px; background: #E8E4DF; margin: 16px 0; }
+.modal-estimate { background: #F8F7F4; border-radius: 3px; padding: 14px; border: 1px solid #E8E4DF; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; }
+.est-label { font-size: 12px; color: #3A3630; font-weight: 500; }
+.est-note { font-size: 10px; color: #9E9891; margin-top: 2px; }
+.est-price { font-family: 'DM Mono', monospace; font-size: 22px; color: #1A3560; }
+.modal-footer { padding: 14px 26px; border-top: 1px solid #E8E4DF; display: flex; gap: 10px; }
+.btn-back { background: transparent; color: #5C5751; border: 1.5px solid #D6D2CC; padding: 10px 18px; border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer; }
+.btn-next { flex: 1; background: #1A3560; color: #fff; border: none; padding: 10px; border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; }
+.success-icon { width: 52px; height: 52px; background: #EFF6FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+.success-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: #0D1F3C; text-align: center; margin-bottom: 8px; }
+.success-body { font-size: 13px; color: #5C5751; text-align: center; line-height: 1.65; }
+
+/* ── FOOTER ── */
+.footer { background: #060D1A; padding: 56px 40px 28px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+.footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: #fff; margin-top: 10px; margin-bottom: 2px; }
+.footer-brand-tag { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #1E4A82; margin-bottom: 12px; }
+.footer-desc { font-size: 12px; color: #2C4A6E; line-height: 1.7; max-width: 220px; }
+.footer-col-title { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #60A5E8; margin-bottom: 14px; }
+.footer-link { display: block; font-size: 12px; color: #2C4A6E; text-decoration: none; margin-bottom: 8px; cursor: pointer; }
+.footer-contact-row { font-size: 12px; color: #2C4A6E; margin-bottom: 8px; line-height: 1.5; }
+.footer-divider { height: 1px; background: rgba(255,255,255,0.05); margin-bottom: 20px; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 11px; color: #1E3A5A; }
+.footer-legal { display: flex; gap: 16px; }
+.footer-legal a { font-size: 11px; color: #1E3A5A; cursor: pointer; text-decoration: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "navBg": "#0D1F3C",
+  "accentColor": "#D97706",
+  "primaryBlue": "#1A3560",
+  "heroStyle": "dark"
+}/*EDITMODE-END*/;
+
+/* ── LAMP SHADE SVG ── */
+function ShadeIllo({ color1='#1E4A82', color2='#2563A8', w=240, h=300 }) {
+  return (
+    <svg width={w} height={h} viewBox="0 0 240 300" fill="none">
+      <defs>
+        <linearGradient id="sg" x1="120" y1="0" x2="120" y2="200" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor={color2}/>
+          <stop offset="100%" stopColor={color1}/>
+        </linearGradient>
+        <linearGradient id="cone" x1="120" y1="190" x2="120" y2="290" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#D97706" stopOpacity="0.4"/>
+          <stop offset="100%" stopColor="#D97706" stopOpacity="0"/>
+        </linearGradient>
+      </defs>
+      {/* Light cone */}
+      <path d="M50 190 L10 290 L230 290 L190 190 Z" fill="url(#cone)" opacity="0.3"/>
+      {/* Shade body */}
+      <path d="M50 190 C30 190 10 168 10 140 C10 98 40 58 80 46 L160 46 C200 58 230 98 230 140 C230 168 210 190 190 190 Z" fill="url(#sg)"/>
+      {/* Fabric lines */}
+      {[70,95,120,145,170].map(x => (
+        <line key={x} x1={x} y1="190" x2={x < 120 ? x-20 : x+20} y2="46" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
+      ))}
+      {/* Bottom rim */}
+      <ellipse cx="120" cy="190" rx="71" ry="9" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="1.5"/>
+      {/* Top opening */}
+      <ellipse cx="120" cy="46" rx="41" ry="6" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="1"/>
+      {/* Stem */}
+      <rect x="116" y="190" width="8" height="60" rx="3" fill="rgba(255,255,255,0.15)"/>
+      <ellipse cx="120" cy="255" rx="24" ry="7" fill="rgba(255,255,255,0.08)"/>
+      {/* Glow bulb */}
+      <ellipse cx="120" cy="160" rx="20" ry="14" fill="#FCD34D" opacity="0.12"/>
+      <ellipse cx="120" cy="160" rx="8" ry="6" fill="#FEF3C7" opacity="0.22"/>
+    </svg>
+  );
+}
+
+/* ── WA ICON ── */
+function WAIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.524 5.849L.057 23.568a.75.75 0 00.921.921l5.719-1.467A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.727 9.727 0 01-4.953-1.354l-.355-.211-3.666.94.94-3.666-.211-.355A9.727 9.727 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+    </svg>
+  );
+}
+
+/* ── HEADER ── */
+function Header({ active, onNav, onBudget }) {
+  const links = [
+    { id:'inicio', label:'Inicio' },
+    { id:'modelos', label:'Modelos' },
+    { id:'acabados', label:'Acabados' },
+    { id:'medida', label:'A medida' },
+    { id:'sobre', label:'Sobre nosotros' },
+  ];
+  return (
+    <nav className="nav">
+      <div className="nav-logo" onClick={() => onNav('inicio')}>
+        <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+          <path d="M8 32C4 32 1 27 1 21C1 12 7 5 14 3L30 3C37 5 43 12 43 21C43 27 40 32 36 32Z" fill="white" opacity="0.85"/>
+          <rect x="18" y="32" width="8" height="8" rx="2" fill="white" opacity="0.85"/>
+          <rect x="12" y="39" width="20" height="3.5" rx="1.75" fill="white" opacity="0.85"/>
+          <ellipse cx="22" cy="20" rx="9" ry="7" fill="#D97706" opacity="0.28"/>
+          <ellipse cx="22" cy="20" rx="4" ry="3" fill="#FCD34D" opacity="0.38"/>
+        </svg>
+        <div className="nav-logo-text">
+          <span className="nav-logo-sup">Pantallas</span>
+          <span className="nav-logo-name">Mendiguren</span>
+        </div>
+      </div>
+      <div className="nav-links">
+        {links.map(l => (
+          <a key={l.id} className={`nav-link${active===l.id?' active':''}`} onClick={() => onNav(l.id)}>{l.label}</a>
+        ))}
+      </div>
+      <div style={{display:'flex',gap:8}}>
+        <button className="nav-wa" onClick={() => window.open('https://wa.me/34610714739')}>
+          <WAIcon/> WhatsApp
+        </button>
+        <button className="nav-cta" onClick={onBudget}>Pide presupuesto</button>
+      </div>
+    </nav>
+  );
+}
+
+/* ── HERO ── */
+function Hero({ onBudget, onNav }) {
+  return (
+    <section id="inicio" data-screen-label="01 Inicio" className="hero">
+      <div className="hero-bg"></div>
+      <div className="hero-content">
+        <div>
+          <div className="hero-eyebrow">Artesanía · Getxo, Bizkaia · 25 años</div>
+          <h1 className="hero-h1">Pantallas<br/><em>a medida</em><br/>para tu lámpara</h1>
+          <p className="hero-lead">Fabricamos y restauramos pantallas artesanales en la mayor variedad de tejidos, modelos y medidas del mercado. Consulta sin compromiso.</p>
+          <div className="hero-actions">
+            <button className="btn-hero-primary" onClick={onBudget}>Pide presupuesto</button>
+            <button className="btn-hero-wa" onClick={() => window.open('https://wa.me/34610714739')}>
+              <WAIcon/> WhatsApp 610 714 739
+            </button>
+          </div>
+          <div className="hero-stats">
+            {[{n:'25+',l:'Años de oficio'},{n:'100+',l:'Modelos disponibles'},{n:'100%',l:'Artesanal'}].map(s=>(
+              <div key={s.l}>
+                <div className="hero-stat-num">{s.n}</div>
+                <div className="hero-stat-label">{s.l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="shade-illustration">
+          <ShadeIllo w={260} h={310}/>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── CATEGORIES ── */
+const CATS = [
+  { id:'cilindros', label:'Cilindros', sub:'Un tejido, partidos, con cintas', bg:'linear-gradient(135deg,#1A3560,#2563A8)', from:'€30' },
+  { id:'gajos', label:'A Gajos', sub:'Cónicos segmentados, 4–8 partes', bg:'linear-gradient(135deg,#1E4A82,#3B82D4)', from:'€80' },
+  { id:'apliques', label:'Apliques de Pared', sub:'Rectangulares, dobles, varios tejidos', bg:'linear-gradient(135deg,#0D1F3C,#1A3560)', from:'€33' },
+  { id:'izar', label:'IZAR', sub:'Colgante especial artesanal exclusivo', bg:'linear-gradient(135deg,#A05A00,#D97706)', from:'€135', badge:'Exclusivo' },
+  { id:'hibridas', label:'Híbridas', sub:'Combinación de formas y tejidos', bg:'linear-gradient(135deg,#1B5E3B,#2D7A50)', from:'€123' },
+  { id:'lamparas', label:'Lámparas', sub:'Pies de lámpara y mecanismos colgantes', bg:'linear-gradient(135deg,#3A3630,#5C5751)', from:'€65' },
+];
+
+function Categories({ onNav }) {
+  return (
+    <section id="modelos" data-screen-label="02 Modelos" className="categories-section">
+      <div className="categories-inner">
+        <div className="section-eyebrow">Nuestros modelos</div>
+        <h2 className="section-h2">¿Qué pantalla buscas?</h2>
+        <p className="section-lead">Contamos con la mayor variedad de modelos y medidas del mercado. Si no encuentras lo que buscas, consúltanos.</p>
+        <div className="cat-grid">
+          {CATS.map(c => (
+            <div key={c.id} className="cat-card">
+              <div className="cat-img" style={{background:c.bg}}>
+                {c.badge && <div style={{position:'absolute',top:10,left:10,background:'rgba(255,255,255,0.15)',color:'#fff',fontSize:9,fontWeight:600,letterSpacing:'0.1em',padding:'2px 8px',borderRadius:2,textTransform:'uppercase'}}>{c.badge}</div>}
+                <ShadeIllo color1={c.id==='izar'?'#5C3200':'#0D1F3C'} color2={c.id==='izar'?'#A05A00':'#1A3560'} w={70} h={90}/>
+              </div>
+              <div className="cat-body">
+                <div className="cat-title">{c.label}</div>
+                <div className="cat-sub">{c.sub}</div>
+                <span className="cat-link">Desde {c.from} · Ver modelos →</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── PRODUCTS ── */
+const PRODS = [
+  { name:'Tibor', mat:'Bavella · Lámpara pie mediana', price:'€80,14', bg:'#E8D9BE', badge:null, cat:'cilindros' },
+  { name:'Cónica Ondas', mat:'Weiwei · Cintas verdes', price:'Desde €83,76', bg:'#D4E8D8', badge:'Nuevo', cat:'cilindros' },
+  { name:'Aplique Pared', mat:'Bavella nacarina · Espiga negra', price:'€33,17', bg:'#D0D8E8', badge:null, cat:'apliques' },
+  { name:'Colgante Izar', mat:'Weiwei · Mostaza · Negro', price:'Desde €135,00', bg:'#E8D4A0', badge:'Exclusivo', cat:'izar' },
+  { name:'6 Gajos', mat:'Impresión cónica · 30×25cm', price:'€68,00', bg:'#D8E4E0', badge:null, cat:'gajos' },
+  { name:'Híbrida 45', mat:'Impresión · Bavella · Hueso', price:'€123,18', bg:'#E0D8C8', badge:null, cat:'hibridas' },
+  { name:'Cilindro Lino Negro', mat:'Lino negro · Colgante 45cm', price:'Desde €37,41', bg:'#1A1A2A', badge:null, cat:'cilindros' },
+  { name:'Aplique Doble', mat:'Rafia chintz · 36×17/32×26', price:'€101,65', bg:'#D4C49A', badge:'Nuevo', cat:'apliques' },
+];
+
+const CATS_FILTER = ['Todos','Cilindros','Apliques','IZAR','A Gajos','Híbridas'];
+
+function Products() {
+  const [active, setActive] = React.useState('Todos');
+  const filtered = active === 'Todos' ? PRODS : PRODS.filter(p => {
+    const m = active.toLowerCase();
+    return p.cat.includes(m.replace('a gajos','gajos').replace('híbridas','hibridas').replace('cilindros','cilindros').replace('apliques','apliques').replace('izar','izar'));
+  });
+  return (
+    <section id="productos" data-screen-label="03 Productos" className="products-section">
+      <div className="products-inner">
+        <div className="section-eyebrow">Catálogo</div>
+        <h2 className="section-h2">Pantallas destacadas</h2>
+        <div className="filters">
+          {CATS_FILTER.map(f => (
+            <button key={f} className="filter-btn" style={{
+              background: active===f ? '#1A3560' : 'transparent',
+              color: active===f ? '#fff' : '#5C5751',
+              borderColor: active===f ? '#1A3560' : '#D6D2CC',
+            }} onClick={() => setActive(f)}>{f}</button>
+          ))}
+        </div>
+        <div className="prod-grid">
+          {filtered.map(p => (
+            <div key={p.name} className="prod-card">
+              <div className="prod-img" style={{background:p.bg}}>
+                <ShadeIllo color1={p.bg} color2={p.bg==='#1A1A2A'?'#2A2A3A':p.bg} w={60} h={80}/>
+              </div>
+              <div className="prod-body">
+                {p.badge && <div className={p.badge==='Exclusivo'?'badge-oferta':'badge-new'}>{p.badge}</div>}
+                <div className="prod-name">{p.name}</div>
+                <div className="prod-mat">{p.mat}</div>
+                <div className="prod-price">{p.price}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p style={{marginTop:16,fontSize:12,color:'#9E9891'}}>* Precios IVA no incluido</p>
+      </div>
+    </section>
+  );
+}
+
+/* ── ACABADOS ── */
+const ESPIGA = [
+  {label:'Blanco',bg:'#F8F7F4',border:true},{label:'Beige',bg:'#E8D9BE'},{label:'Negro',bg:'#1A1A1A'},
+  {label:'Gris claro',bg:'#C8C4BC'},{label:'Gris oscuro',bg:'#7A7670'},{label:'V. Navidad',bg:'#2D5A27'},
+  {label:'V. Inglés',bg:'#1B5E3B'},{label:'Burdeos',bg:'#7B1A2E'},{label:'Fresa',bg:'#D4556A'},
+  {label:'Marrón',bg:'#5C3A1E'},{label:'Azul cobalto',bg:'#1E4A9E'},{label:'Azul marino',bg:'#1A2E5A'},{label:'Rojo',bg:'#C0202A'},
+];
+const LINO_COLS = [
+  {label:'Gris',bg:'#8C8880'},{label:'Mostaza',bg:'#C89A2A'},{label:'Naranja',bg:'#D4612A'},
+  {label:'Rosa',bg:'#C47898'},{label:'Verde',bg:'#3A7A4A'},{label:'Azul',bg:'#2A5EA8'},
+];
+const TEJIDOS = ['Bavella','Rafia','Lino','Saco','Loneta','Terciopelo','Weiwei','Impresión','Chintz'];
+
+function Acabados() {
+  return (
+    <section id="acabados" data-screen-label="04 Acabados" className="acabados-section">
+      <div className="acabados-inner">
+        <div className="section-eyebrow" style={{color:'#D97706'}}>Personalización</div>
+        <h2 style={{fontFamily:"'Cormorant Garamond',serif",fontWeight:300,fontSize:42,color:'#fff',lineHeight:1.1,letterSpacing:'-0.02em',marginBottom:8}}>Acabados y tejidos</h2>
+        <p style={{fontWeight:300,fontSize:16,color:'#93C5F0',lineHeight:1.65,maxWidth:520,marginBottom:0}}>Elige tejido, modelo y cinta. Si tienes tu propio tejido o papel, también lo trabajamos.</p>
+        <div className="acabados-grid">
+          <div>
+            <div className="acabados-col-title">Espiga de algodón</div>
+            <div className="swatches">
+              {ESPIGA.map(s => (
+                <div key={s.label} className="swatch-item">
+                  <div className="swatch-dot" style={{background:s.bg,borderColor:s.border?'rgba(255,255,255,0.3)':undefined}}></div>
+                  <div className="swatch-name">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div className="acabados-col-title">Lino — cintas</div>
+            <div className="swatches" style={{marginBottom:28}}>
+              {LINO_COLS.map(s => (
+                <div key={s.label} className="swatch-item">
+                  <div className="swatch-dot" style={{background:s.bg}}></div>
+                  <div className="swatch-name">{s.label}</div>
+                </div>
+              ))}
+            </div>
+            <div className="acabados-col-title">Tejidos disponibles</div>
+            <div className="tejidos-row">
+              {TEJIDOS.map(t => <div key={t} className="tejido-chip">{t}</div>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── CUSTOM ── */
+function CustomSection({ onBudget }) {
+  return (
+    <section id="medida" data-screen-label="05 A medida" className="custom-section">
+      <div className="custom-inner">
+        <div>
+          <div className="section-eyebrow">Fabricación a medida</div>
+          <h2 className="custom-h2">Si no encaja en forma, medida o tejido, consúltanos</h2>
+          <p className="custom-body">Realizamos armazones a medida y trabajamos con cualquier tejido o papel que nos envíes. Llevamos más de 25 años adaptándonos a cada proyecto.</p>
+          <p className="custom-body" style={{marginBottom:24}}>También restauramos pantallas antiguas con técnicas artesanales.</p>
+          <div className="custom-actions">
+            <button className="btn-primary" onClick={onBudget}>Pedir presupuesto</button>
+            <button className="btn-wa" onClick={() => window.open('https://wa.me/34610714739')}>
+              <WAIcon/> WhatsApp 610 714 739
+            </button>
+          </div>
+        </div>
+        <div style={{display:'flex',gap:20,alignItems:'flex-start',flexWrap:'wrap'}}>
+          {[{t:'Mayor variedad',b:'Más de 100 modelos y medidas disponibles en catálogo.'},{t:'Tu tela, nuestra artesanía',b:'Envíanos tu tejido o papel y lo trabajamos para ti.'},{t:'Restauración',b:'Recuperamos pantallas antiguas respetando su diseño original.'}].map(c=>(
+            <div key={c.t} style={{flex:1,minWidth:140,background:'#fff',borderRadius:3,padding:16,border:'1px solid rgba(13,31,60,0.08)',boxShadow:'0 2px 8px rgba(13,31,60,0.06)'}}>
+              <div style={{fontFamily:"'Cormorant Garamond',serif",fontSize:17,fontWeight:500,color:'#0D1F3C',marginBottom:6}}>{c.t}</div>
+              <div style={{fontSize:12,color:'#5C5751',lineHeight:1.6}}>{c.b}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── BUDGET MODAL ── */
+function BudgetModal({ onClose }) {
+  const [step, setStep] = React.useState(0);
+  const [form, setForm] = React.useState({ tipo:'cilindro', tejido:'lino', alto:30, diam:40, name:'', email:'', phone:'', desc:'' });
+  const set = (k,v) => setForm(f=>({...f,[k]:v}));
+
+  return (
+    <div className="modal-overlay" onClick={e => e.target===e.currentTarget && onClose()}>
+      <div className="modal">
+        <div className="modal-head">
+          <div>
+            <div className="modal-title">Solicitar presupuesto</div>
+            <div className="modal-sub">Sin compromiso · Respuesta en 24 h · También por WhatsApp</div>
+          </div>
+          <button className="modal-close" onClick={onClose}>×</button>
+        </div>
+        <div className="modal-steps">
+          {[0,1,2].map(i=>(
+            <div key={i} className="modal-step" style={{background: step>i?'#D97706':step===i?'#60A5E8':'rgba(255,255,255,0.12)'}}></div>
+          ))}
+        </div>
+        {step===0 && (
+          <div className="modal-body">
+            <div className="form-row">
+              <div>
+                <label className="form-label">Tipo de pantalla</label>
+                <select className="form-select" value={form.tipo} onChange={e=>set('tipo',e.target.value)}>
+                  <option value="cilindro">Cilindro</option>
+                  <option value="gajos">A Gajos</option>
+                  <option value="aplique">Aplique de Pared</option>
+                  <option value="izar">IZAR</option>
+                  <option value="hibrida">Híbrida</option>
+                  <option value="restauracion">Restauración</option>
+                </select>
+              </div>
+              <div>
+                <label className="form-label">Tejido</label>
+                <select className="form-select" value={form.tejido} onChange={e=>set('tejido',e.target.value)}>
+                  <option value="lino">Lino</option>
+                  <option value="bavella">Bavella</option>
+                  <option value="rafia">Rafia</option>
+                  <option value="loneta">Loneta</option>
+                  <option value="saco">Saco</option>
+                  <option value="terciopelo">Terciopelo</option>
+                  <option value="propio">Mi propio tejido</option>
+                </select>
+              </div>
+              <div>
+                <label className="form-label">Altura (cm)</label>
+                <input className="form-input" type="number" value={form.alto} min={10} max={100} onChange={e=>set('alto',Number(e.target.value))}/>
+              </div>
+              <div>
+                <label className="form-label">Diámetro (cm)</label>
+                <input className="form-input" type="number" value={form.diam} min={10} max={100} onChange={e=>set('diam',Number(e.target.value))}/>
+              </div>
+            </div>
+            <div className="modal-divider"></div>
+            <div className="modal-estimate">
+              <div>
+                <div className="est-label">Estimación orientativa</div>
+                <div className="est-note">Precio final tras valoración del taller</div>
+              </div>
+              <div className="est-price">
+                {form.tipo==='restauracion' ? '€30 – €80' : `€${Math.round(form.alto*form.diam*0.04)} – €${Math.round(form.alto*form.diam*0.06)}`}
+              </div>
+            </div>
+          </div>
+        )}
+        {step===1 && (
+          <div className="modal-body">
+            <div className="form-field">
+              <label className="form-label">Nombre</label>
+              <input className="form-input" placeholder="Tu nombre" value={form.name} onChange={e=>set('name',e.target.value)}/>
+            </div>
+            <div className="form-row">
+              <div>
+                <label className="form-label">Email</label>
+                <input className="form-input" type="email" placeholder="hola@ejemplo.com" value={form.email} onChange={e=>set('email',e.target.value)}/>
+              </div>
+              <div>
+                <label className="form-label">Teléfono / WhatsApp</label>
+                <input className="form-input" type="tel" placeholder="610 000 000" value={form.phone} onChange={e=>set('phone',e.target.value)}/>
+              </div>
+            </div>
+            <div className="form-field">
+              <label className="form-label">Descripción adicional (opcional)</label>
+              <textarea className="form-textarea form-input" placeholder="Ej: lámpara de pie, la pantalla es antigua y necesita restauración, color hueso..." value={form.desc} onChange={e=>set('desc',e.target.value)}/>
+            </div>
+          </div>
+        )}
+        {step===2 && (
+          <div className="modal-body" style={{textAlign:'center',padding:'32px 26px'}}>
+            <div className="success-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563A8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            </div>
+            <div className="success-title">¡Solicitud enviada!</div>
+            <p className="success-body">Te contactaremos en menos de 24 horas.<br/>También puedes escribirnos directamente:<br/><br/>
+              <a href="https://wa.me/34610714739" style={{color:'#25D366',fontWeight:600,textDecoration:'none'}}>WhatsApp 610 714 739</a><br/>
+              <span style={{color:'#9E9891',fontSize:11}}>info@pantallasmendiguren.com</span>
+            </p>
+          </div>
+        )}
+        <div className="modal-footer">
+          {step>0 && step<2 && <button className="btn-back" onClick={()=>setStep(s=>s-1)}>Volver</button>}
+          {step<1 && <button className="btn-next" onClick={()=>setStep(1)}>Continuar →</button>}
+          {step===1 && <button className="btn-next" onClick={()=>setStep(2)}>Enviar solicitud</button>}
+          {step===2 && <button className="btn-next" onClick={onClose}>Cerrar</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── ABOUT ── */
+function About() {
+  return (
+    <section id="sobre" data-screen-label="06 Sobre nosotros" style={{background:'#fff',padding:'80px 40px'}}>
+      <div style={{maxWidth:1200,margin:'0 auto',display:'grid',gridTemplateColumns:'1fr 1fr',gap:64,alignItems:'center'}}>
+        <div>
+          <div className="section-eyebrow">Sobre nosotros</div>
+          <h2 className="section-h2">Más de 25 años en Algorta</h2>
+          <p style={{fontSize:15,color:'#5C5751',lineHeight:1.75,marginBottom:14}}>Antes llamado <strong>Bergara Pantallas</strong>, llevamos más de 25 años dedicándonos a la fabricación de pantallas de artesanía. Nuestro taller está en el barrio de Algorta, en Getxo (Bizkaia).</p>
+          <p style={{fontSize:15,color:'#5C5751',lineHeight:1.75,marginBottom:14}}>Contamos con la mayor variedad de modelos y medidas del mercado, restauramos pantallas antiguas y realizamos armazones a medida. Los materiales que utilizamos son de primera calidad.</p>
+          <p style={{fontSize:15,color:'#5C5751',lineHeight:1.75,marginBottom:28}}>También puedes enviarnos tu propio tejido o papel. Consúltanos la cantidad necesaria.</p>
+          <div style={{display:'grid',gridTemplateColumns:'auto 1fr',gap:'6px 16px',fontSize:13,color:'#3A3630'}}>
+            <span style={{color:'#9E9891',fontWeight:500}}>Dirección</span><span>Iturgitxi 22 (esq. Iparbide), 48991 Getxo</span>
+            <span style={{color:'#9E9891',fontWeight:500}}>Teléfono</span><span>610 714 739 (también WhatsApp)</span>
+            <span style={{color:'#9E9891',fontWeight:500}}>Email</span><span>info@pantallasmendiguren.com</span>
+            <span style={{color:'#9E9891',fontWeight:500}}>Contacto</span><span>Iraide Florez Mendiguren</span>
+          </div>
+        </div>
+        <div style={{display:'flex',justifyContent:'center',alignItems:'center',background:'linear-gradient(160deg,#EFF6FF 0%,#F8F7F4 100%)',borderRadius:4,height:360,border:'1px solid rgba(13,31,60,0.08)'}}>
+          <ShadeIllo color1='#1A3560' color2='#2563A8' w={200} h={260}/>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── FOOTER ── */
+function Footer({ onNav }) {
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        <div className="footer-grid">
+          <div>
+            <svg width="36" height="36" viewBox="0 0 44 44" fill="none">
+              <path d="M8 32C4 32 1 27 1 21C1 12 7 5 14 3L30 3C37 5 43 12 43 21C43 27 40 32 36 32Z" fill="white" opacity="0.1"/>
+              <rect x="18" y="32" width="8" height="8" rx="2" fill="white" opacity="0.1"/>
+              <ellipse cx="22" cy="20" rx="9" ry="7" fill="#D97706" opacity="0.35"/>
+            </svg>
+            <div className="footer-brand-name">Mendiguren</div>
+            <div className="footer-brand-tag">Pantallas artesanales · Getxo</div>
+            <p className="footer-desc">Más de 25 años fabricando pantallas artesanales para lámparas en Algorta, Getxo (Bizkaia).</p>
+          </div>
+          <div>
+            <div className="footer-col-title">Modelos</div>
+            {['Cilindros','A Gajos','Apliques de Pared','IZAR','Híbridas','Lámparas'].map(l=>(
+              <a key={l} className="footer-link">{l}</a>
+            ))}
+          </div>
+          <div>
+            <div className="footer-col-title">Información</div>
+            {['Acabados','A medida','Restauración','Ofertas','Novedades','Elegir pantalla'].map(l=>(
+              <a key={l} className="footer-link">{l}</a>
+            ))}
+          </div>
+          <div>
+            <div className="footer-col-title">Contacto</div>
+            <div className="footer-contact-row">Iturgitxi 22<br/>48991 Getxo, Bizkaia</div>
+            <div className="footer-contact-row">610 714 739<br/><span style={{fontSize:11,color:'#1E3A5A'}}>WhatsApp disponible</span></div>
+            <div className="footer-contact-row">info@pantallasmendiguren.com</div>
+          </div>
+        </div>
+        <div className="footer-divider"></div>
+        <div className="footer-bottom">
+          <span className="footer-copy">© 2024 Pantallas Mendiguren. Todos los derechos reservados.</span>
+          <div className="footer-legal">
+            <a className="footer-legal">Condiciones</a>
+            <a className="footer-legal">Privacidad</a>
+            <a className="footer-legal">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ── APP ── */
+function App() {
+  const [active, setActive] = React.useState('inicio');
+  const [budgetOpen, setBudgetOpen] = React.useState(false);
+
+  const navTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' });
+    setActive(id);
+  };
+
+  React.useEffect(() => {
+    const ids = ['inicio','modelos','acabados','medida','sobre'];
+    const handler = () => {
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el) { const r = el.getBoundingClientRect(); if (r.top <= 80 && r.bottom > 80) { setActive(id); break; } }
+      }
+    };
+    window.addEventListener('scroll', handler);
+    return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  return (
+    <>
+      <Header active={active} onNav={navTo} onBudget={() => setBudgetOpen(true)}/>
+      <Hero onBudget={() => setBudgetOpen(true)} onNav={navTo}/>
+      <Categories onNav={navTo}/>
+      <Products/>
+      <Acabados/>
+      <CustomSection onBudget={() => setBudgetOpen(true)}/>
+      <About/>
+      <Footer onNav={navTo}/>
+      {budgetOpen && <BudgetModal onClose={() => setBudgetOpen(false)}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+
+// Tweaks
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode') document.getElementById('tw').style.display = 'block';
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tw').style.display = 'none';
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+</script>
+
+<div id="tw" style="display:none;position:fixed;bottom:20px;right:20px;background:#fff;border-radius:4px;box-shadow:0 8px 32px rgba(13,31,60,0.18);border:1px solid rgba(13,31,60,0.1);padding:18px;width:220px;z-index:999;font-family:'DM Sans',sans-serif">
+  <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#9E9891;margin-bottom:12px;display:flex;justify-content:space-between">
+    Tweaks <span onclick="document.getElementById('tw').style.display='none';window.parent.postMessage({type:'__edit_mode_dismissed'},'*')" style="cursor:pointer;font-size:16px;color:#BDB8B2;font-weight:300">×</span>
+  </div>
+  <label style="font-size:11px;font-weight:500;color:#3A3630;display:block;margin-bottom:4px">Color acento (cintas)</label>
+  <input type="color" value="#D97706" style="width:100%;height:32px;border:none;border-radius:3px;cursor:pointer;margin-bottom:12px">
+  <label style="font-size:11px;font-weight:500;color:#3A3630;display:block;margin-bottom:4px">Azul primario</label>
+  <input type="color" value="#1A3560" style="width:100%;height:32px;border:none;border-radius:3px;cursor:pointer">
+</div>
+</body>
+</html>
